@@ -1,0 +1,25 @@
+name: Build Windows x64 test
+
+on:
+  push:
+    branches:
+      - build-win-x64-test
+
+jobs:
+  build-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: release-x64
+      - name: Release build (x64)
+        run: cargo build --release --locked -p rf-app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rustyfiles-x64-test
+          path: |
+            target/release/rustyfiles.exe
+            LICENSE
+          if-no-files-found: error
